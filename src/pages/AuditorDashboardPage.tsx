@@ -175,7 +175,7 @@ export const AuditorDashboardPage: React.FC = () => {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter pallet, barcode, item, slot..."
                 aria-label="Filter pallet inventory"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:bg-slate-950 dark:focus:ring-slate-400/20"
               />
             </div>
           </div>

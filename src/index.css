@@ -2,9 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light dark;
+  --chart-grid: light-dark(#e2e8f0, #1e293b);
+  --chart-axis: light-dark(#64748b, #94a3b8);
+  --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+  --scrollbar-thumb: light-dark(#cbd5e1, #334155);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 @layer utilities {
   .bg-grid-pattern {
-    background-image: radial-gradient(rgb(148 163 184 / 0.22) 1px, transparent 1px);
+    background-image: radial-gradient(
+      light-dark(rgb(148 163 184 / 0.24), rgb(51 65 85 / 0.35)) 1px,
+      transparent 1px
+    );
     background-size: 20px 20px;
   }
 }
@@ -27,7 +47,7 @@
   }
 }
 
-/* Native modal dialog scroll containment & top-layer entry animation (modern-web-guidance: dialog + animate-to-from-top-layer) */
+/* Native modal dialog scroll containment & top-layer entry animation */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -76,8 +96,8 @@ dialog::backdrop {
 }
 
 dialog[open]::backdrop {
-  background-color: rgb(15 23 42 / 0.5);
-  backdrop-filter: blur(3px);
+  background-color: rgb(2 6 23 / 0.6);
+  backdrop-filter: blur(4px);
 
   @starting-style {
     background-color: rgb(15 23 42 / 0);
@@ -120,15 +140,15 @@ dialog[open]::backdrop {
 
   .responsive-table tbody tr {
     margin-block-end: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid light-dark(#e2e8f0, #1e293b);
     border-radius: 0.75rem;
     padding: 0.875rem;
-    background: #ffffff;
+    background: light-dark(#ffffff, #0f172a);
   }
 
   .responsive-table tbody td::before {
     content: attr(data-label) ": ";
     font-weight: 600;
-    color: #475569;
+    color: light-dark(#475569, #94a3b8);
   }
 }

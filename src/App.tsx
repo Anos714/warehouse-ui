@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AdminUsersPage } from './pages/AdminUsersPage';
 import { AuditorDashboardPage } from './pages/AuditorDashboardPage';
 import { LoginPage } from './pages/LoginPage';
@@ -17,7 +18,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500 dark:bg-slate-950 dark:text-slate-400">
         Loading session...
       </div>
     );
@@ -32,7 +33,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 transition-colors duration-200 dark:bg-slate-950">
       <Navbar />
       <main>{children}</main>
     </div>
@@ -41,46 +42,48 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route
-            path="/"
-            element={
-              <RequireAuth>
-                <WarehouseMapPage />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="/shuttle"
-            element={
-              <RequireAuth>
-                <ShuttleStatusPage />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="/auditor"
-            element={
-              <RequireAuth allowedRoles={['AUDITOR', 'ADMIN']}>
-                <AuditorDashboardPage />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="/admin/users"
-            element={
-              <RequireAuth allowedRoles={['ADMIN']}>
-                <AdminUsersPage />
-              </RequireAuth>
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route
+              path="/"
+              element={
+                <RequireAuth>
+                  <WarehouseMapPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/shuttle"
+              element={
+                <RequireAuth>
+                  <ShuttleStatusPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/auditor"
+              element={
+                <RequireAuth allowedRoles={['AUDITOR', 'ADMIN']}>
+                  <AuditorDashboardPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <RequireAuth allowedRoles={['ADMIN']}>
+                  <AdminUsersPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 

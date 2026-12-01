@@ -11,7 +11,6 @@ export const AdminUsersPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [banner, setBanner] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  // Create user modal
   const [createOpen, setCreateOpen] = useState(false);
   const [newUsername, setNewUsername] = useState('');
   const [newEmail, setNewEmail] = useState('');
@@ -20,7 +19,6 @@ export const AdminUsersPage: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Edit user modal
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [editRole, setEditRole] = useState<Role>('TECHNICIAN');
   const [editActive, setEditActive] = useState(true);
@@ -132,10 +130,10 @@ export const AdminUsersPage: React.FC = () => {
     <div className="animate-fade-up mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
             User Administration
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Create accounts, assign roles, reset passwords, and remove user access
           </p>
         </div>
@@ -145,7 +143,7 @@ export const AdminUsersPage: React.FC = () => {
             setFormError(null);
             setCreateOpen(true);
           }}
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.99]"
+          className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.99] dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Create User
@@ -157,22 +155,24 @@ export const AdminUsersPage: React.FC = () => {
           role="status"
           className={`animate-fade-up mb-4 rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${
             banner.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-rose-200 bg-rose-50 text-rose-900'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
+              : 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
           }`}
         >
           {banner.text}
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         {loading ? (
-          <div className="py-10 text-center text-sm text-slate-500">Loading users...</div>
+          <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Loading users...
+          </div>
         ) : (
           <div tabIndex={0} role="region" aria-label="User directory" className="table-wrapper">
             <table className="responsive-table text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                   <th className="px-3 py-3">Username</th>
                   <th className="px-3 py-3">Email</th>
                   <th className="px-3 py-3">Role</th>
@@ -180,24 +180,24 @@ export const AdminUsersPage: React.FC = () => {
                   <th className="px-3 py-3">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {users.map((u) => {
                   const isSelf = u.id === currentUser?.id;
                   return (
-                    <tr key={u.id} className="transition-colors hover:bg-slate-50/80">
-                      <th scope="row" className="px-3 py-3 font-semibold text-slate-900">
+                    <tr key={u.id} className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
+                      <th scope="row" className="px-3 py-3 font-semibold text-slate-900 dark:text-slate-100">
                         {u.username}{' '}
                         {isSelf && (
-                          <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500">
+                          <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                             You
                           </span>
                         )}
                       </th>
-                      <td data-label="Email" className="px-3 py-3 text-slate-600">
+                      <td data-label="Email" className="px-3 py-3 text-slate-600 dark:text-slate-400">
                         {u.email || '-'}
                       </td>
                       <td data-label="Role" className="px-3 py-3">
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                           {u.role}
                         </span>
                       </td>
@@ -205,8 +205,8 @@ export const AdminUsersPage: React.FC = () => {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             u.is_active
-                              ? 'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20'
-                              : 'bg-slate-100 text-slate-600'
+                              ? 'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300'
+                              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                           }`}
                         >
                           {u.is_active ? 'Active' : 'Disabled'}
@@ -217,7 +217,7 @@ export const AdminUsersPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openEditModal(u)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                           >
                             <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
                             Edit
@@ -226,7 +226,7 @@ export const AdminUsersPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleDeleteUser(u)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-500/10"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Remove
@@ -247,12 +247,12 @@ export const AdminUsersPage: React.FC = () => {
       <ModalDialog open={createOpen} onClose={() => setCreateOpen(false)} title="Create User">
         <form onSubmit={handleCreateUser} className="space-y-4">
           {formError && (
-            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-800">
+            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
               {formError}
             </div>
           )}
           <div>
-            <label htmlFor="new-username" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="new-username" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Username
             </label>
             <input
@@ -262,11 +262,11 @@ export const AdminUsersPage: React.FC = () => {
               autoFocus
               value={newUsername}
               onChange={(e) => setNewUsername(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
           <div>
-            <label htmlFor="new-email" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="new-email" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Email (optional)
             </label>
             <input
@@ -274,11 +274,11 @@ export const AdminUsersPage: React.FC = () => {
               type="email"
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
           <div>
-            <label htmlFor="new-password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="new-password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Password (min 6 chars)
             </label>
             <input
@@ -288,18 +288,18 @@ export const AdminUsersPage: React.FC = () => {
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
           <div>
-            <label htmlFor="new-role" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="new-role" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Role
             </label>
             <select
               id="new-role"
               value={newRole}
               onChange={(e) => setNewRole(e.target.value as Role)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="TECHNICIAN">Technician</option>
               <option value="AUDITOR">Auditor</option>
@@ -310,14 +310,14 @@ export const AdminUsersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-300"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950"
             >
               {submitting ? 'Creating...' : 'Create User'}
             </button>
@@ -333,19 +333,19 @@ export const AdminUsersPage: React.FC = () => {
       >
         <form onSubmit={handleUpdateUser} className="space-y-4">
           {formError && (
-            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-800">
+            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
               {formError}
             </div>
           )}
           <div>
-            <label htmlFor="edit-role" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="edit-role" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Role
             </label>
             <select
               id="edit-role"
               value={editRole}
               onChange={(e) => setEditRole(e.target.value as Role)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="TECHNICIAN">Technician</option>
               <option value="AUDITOR">Auditor</option>
@@ -353,7 +353,7 @@ export const AdminUsersPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label htmlFor="edit-password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label htmlFor="edit-password" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
               Reset Password (leave blank to keep current)
             </label>
             <input
@@ -362,10 +362,10 @@ export const AdminUsersPage: React.FC = () => {
               minLength={6}
               value={editPassword}
               onChange={(e) => setEditPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
-          <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+          <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
               checked={editActive}
@@ -378,14 +378,14 @@ export const AdminUsersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setEditingUser(null)}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-300"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950"
             >
               {submitting ? 'Saving...' : 'Save Changes'}
             </button>

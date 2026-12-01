@@ -50,25 +50,25 @@ export const Sidebar: React.FC = () => {
   ].filter((item) => item.visible);
 
   const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-150 ${
+    `group flex items-center gap-3 rounded-xl px-3 py-2 text-sm whitespace-nowrap transition-all duration-150 ${
       collapsed ? 'justify-center px-0' : ''
     } ${
       isActive
-        ? 'bg-slate-900 text-white shadow-sm dark:bg-slate-100 dark:text-slate-950'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-100'
+        ? 'bg-slate-100 font-semibold text-slate-950 ring-1 ring-inset ring-slate-200/80 dark:bg-slate-800/90 dark:text-white dark:ring-slate-700/60'
+        : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
     }`;
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-150 ${
+    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm whitespace-nowrap transition-all duration-150 ${
       isActive
-        ? 'bg-slate-900 text-white shadow-sm dark:bg-slate-100 dark:text-slate-950'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-100'
+        ? 'bg-slate-100 font-semibold text-slate-950 ring-1 ring-inset ring-slate-200/80 dark:bg-slate-800/90 dark:text-white dark:ring-slate-700/60'
+        : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
     }`;
 
   return (
     <>
       {/* Mobile Top Bar (< md) */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90 md:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90 md:hidden">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">
             <Warehouse className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +96,7 @@ export const Sidebar: React.FC = () => {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -146,6 +146,7 @@ export const Sidebar: React.FC = () => {
             </div>
 
             <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <ThemeToggle fullWidth />
               <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold uppercase text-white dark:bg-slate-100 dark:text-slate-950">
                   {user.username.slice(0, 2)}
@@ -179,12 +180,12 @@ export const Sidebar: React.FC = () => {
       {/* Desktop Collapsible Sidebar (md+) */}
       <aside
         aria-label="Primary sidebar"
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white transition-[width] duration-200 ease-out dark:border-slate-800 dark:bg-slate-950 md:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col justify-between overflow-hidden border-r border-slate-200/80 bg-white transition-[width] duration-200 ease-out dark:border-slate-800/80 dark:bg-slate-950 md:flex ${
           collapsed ? 'w-[76px]' : 'w-64'
         }`}
       >
         {/* Top Brand + Collapse Toggle */}
-        <div className="flex flex-col gap-6 p-3.5">
+        <div className="flex flex-col gap-5 p-3.5">
           <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
             <div className="flex items-center gap-3 overflow-hidden">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm dark:bg-slate-100 dark:text-slate-950">
@@ -228,7 +229,7 @@ export const Sidebar: React.FC = () => {
           )}
 
           {/* Navigation Links */}
-          <nav className="space-y-1.5" aria-label="Primary">
+          <nav className="space-y-1" aria-label="Primary">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -246,13 +247,8 @@ export const Sidebar: React.FC = () => {
         </div>
 
         {/* Bottom Theme + Profile + Sign Out */}
-        <div className="space-y-3 border-t border-slate-200/80 p-3.5 dark:border-slate-800">
-          {!collapsed && (
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Theme</span>
-              <ThemeToggle />
-            </div>
-          )}
+        <div className="space-y-2.5 border-t border-slate-200/80 p-3.5 dark:border-slate-800/80">
+          {collapsed ? <ThemeToggle compactCycle /> : <ThemeToggle fullWidth />}
 
           <div
             className={`flex items-center rounded-xl border border-slate-200/80 bg-slate-50/70 p-2 dark:border-slate-800 dark:bg-slate-900/80 ${

@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
+import { TopBar } from './components/TopBar';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminUsersPage } from './pages/AdminUsersPage';
@@ -18,7 +19,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500 dark:bg-[#090d16] dark:text-slate-400">
         Loading session...
       </div>
     );
@@ -33,9 +34,12 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 transition-colors duration-200 dark:bg-slate-950 md:flex-row">
+    <div className="flex min-h-screen flex-col bg-slate-50 transition-colors duration-200 dark:bg-[#090d16] md:flex-row">
       <Sidebar />
-      <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar />
+        <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
+      </div>
     </div>
   );
 };

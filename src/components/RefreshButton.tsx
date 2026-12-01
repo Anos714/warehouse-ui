@@ -29,7 +29,7 @@ export const RefreshButton: React.FC<RefreshButtonProps> = ({ onRefresh }) => {
       type="button"
       onClick={handleClick}
       aria-busy={busy}
-      className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] dark:hover:border-slate-700 dark:hover:bg-slate-800"
+      className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
     >
       <RefreshCw
         className="h-3.5 w-3.5 shrink-0"

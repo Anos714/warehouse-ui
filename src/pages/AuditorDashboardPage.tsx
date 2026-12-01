@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Gauge, Package, RefreshCw, Search } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Gauge, Package, Search } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
 import { EvilOccupancyChart } from '../components/EvilOccupancyChart';
+import { RefreshButton } from '../components/RefreshButton';
 import { useAuth } from '../context/AuthContext';
 import type { AuditorDashboardData } from '../types';
 
@@ -10,30 +11,24 @@ export const AuditorDashboardPage: React.FC = () => {
   const [data, setData] = useState<AuditorDashboardData | null>(null);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [lastSynced, setLastSynced] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const loadDashboard = useCallback(
-    async (manual = false) => {
-      if (manual) setRefreshing(true);
-      setError(null);
-      try {
-        const res = await apiFetch<AuditorDashboardData>('/api/auditor/dashboard/', {}, logout);
-        setData(res);
-        setLastSynced(new Date().toLocaleTimeString());
-      } catch (err) {
-        setError(err instanceof ApiError ? err.message : 'Unable to load auditor dashboard.');
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [logout],
-  );
+  const loadDashboard = useCallback(async () => {
+    setError(null);
+    try {
+      const res = await apiFetch<AuditorDashboardData>('/api/auditor/dashboard/', {}, logout);
+      setData(res);
+      setLastSynced(new Date().toLocaleTimeString());
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to load auditor dashboard.');
+    } finally {
+      setLoading(false);
+    }
+  }, [logout]);
 
   useEffect(() => {
-    loadDashboard(false);
+    loadDashboard();
   }, [loadDashboard]);
 
   const filteredPallets = useMemo(() => {
@@ -87,15 +82,7 @@ export const AuditorDashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          disabled={refreshing}
-          onClick={() => loadDashboard(true)}
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-          {refreshing ? 'Refreshing...' : 'Refresh'}
-        </button>
+        <RefreshButton onRefresh={loadDashboard} />
       </div>
 
       {/* KPI Cards */}

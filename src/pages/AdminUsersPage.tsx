@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Plus, RefreshCw, Trash2, UserCog } from 'lucide-react';
+import { Plus, Trash2, UserCog } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
 import { ModalDialog } from '../components/ModalDialog';
+import { RefreshButton } from '../components/RefreshButton';
 import { useAuth } from '../context/AuthContext';
 import type { Role, User } from '../types';
 
@@ -9,7 +10,6 @@ export const AdminUsersPage: React.FC = () => {
   const { user: currentUser, logout } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [banner, setBanner] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -25,27 +25,22 @@ export const AdminUsersPage: React.FC = () => {
   const [editActive, setEditActive] = useState(true);
   const [editPassword, setEditPassword] = useState('');
 
-  const fetchUsers = useCallback(
-    async (manual = false) => {
-      if (manual) setRefreshing(true);
-      try {
-        const list = await apiFetch<User[]>('/api/users/', {}, logout);
-        setUsers(list);
-      } catch (err) {
-        setBanner({
-          type: 'error',
-          text: err instanceof ApiError ? err.message : 'Unable to load users.',
-        });
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [logout],
-  );
+  const fetchUsers = useCallback(async () => {
+    try {
+      const list = await apiFetch<User[]>('/api/users/', {}, logout);
+      setUsers(list);
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to load users.',
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [logout]);
 
   useEffect(() => {
-    fetchUsers(false);
+    fetchUsers();
   }, [fetchUsers]);
 
   const handleCreateUser = async (e: React.FormEvent) => {
@@ -71,7 +66,7 @@ export const AdminUsersPage: React.FC = () => {
       setNewEmail('');
       setNewPassword('');
       setBanner({ type: 'success', text: `User "${newUsername.trim()}" created.` });
-      await fetchUsers(false);
+      await fetchUsers();
     } catch (err) {
       setFormError(err instanceof ApiError ? err.message : 'Failed to create user.');
     } finally {
@@ -110,7 +105,7 @@ export const AdminUsersPage: React.FC = () => {
       );
       setEditingUser(null);
       setBanner({ type: 'success', text: `Updated user "${editingUser.username}".` });
-      await fetchUsers(false);
+      await fetchUsers();
     } catch (err) {
       setFormError(err instanceof ApiError ? err.message : 'Failed to update user.');
     } finally {
@@ -123,7 +118,7 @@ export const AdminUsersPage: React.FC = () => {
     try {
       await apiFetch<void>(`/api/users/${u.id}/`, { method: 'DELETE' }, logout);
       setBanner({ type: 'success', text: `Removed user "${u.username}".` });
-      await fetchUsers(false);
+      await fetchUsers();
     } catch (err) {
       setBanner({
         type: 'error',
@@ -144,24 +139,16 @@ export const AdminUsersPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            disabled={refreshing}
-            onClick={() => fetchUsers(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-            {refreshing ? 'Refreshing...' : 'Refresh'}
-          </button>
+          <RefreshButton onRefresh={fetchUsers} />
           <button
             type="button"
             onClick={() => {
               setFormError(null);
               setCreateOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.99] dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-slate-900 px-4 text-xs font-semibold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.98] dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Create User
           </button>
         </div>

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Activity, BatteryCharging, Bot, Clock, RefreshCw, Server } from 'lucide-react';
+import { Activity, BatteryCharging, Bot, Clock, Server } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
+import { RefreshButton } from '../components/RefreshButton';
 import { useAuth } from '../context/AuthContext';
 import type { Shuttle } from '../types';
 
@@ -8,30 +9,24 @@ export const ShuttleStatusPage: React.FC = () => {
   const { logout } = useAuth();
   const [shuttle, setShuttle] = useState<Shuttle | null>(null);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [lastSynced, setLastSynced] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const loadShuttle = useCallback(
-    async (manual = false) => {
-      if (manual) setRefreshing(true);
-      setError(null);
-      try {
-        const data = await apiFetch<Shuttle>('/api/shuttle/', {}, logout);
-        setShuttle(data);
-        setLastSynced(new Date().toLocaleTimeString());
-      } catch (err) {
-        setError(err instanceof ApiError ? err.message : 'Unable to load shuttle status.');
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [logout],
-  );
+  const loadShuttle = useCallback(async () => {
+    setError(null);
+    try {
+      const data = await apiFetch<Shuttle>('/api/shuttle/', {}, logout);
+      setShuttle(data);
+      setLastSynced(new Date().toLocaleTimeString());
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to load shuttle status.');
+    } finally {
+      setLoading(false);
+    }
+  }, [logout]);
 
   useEffect(() => {
-    loadShuttle(false);
+    loadShuttle();
   }, [loadShuttle]);
 
   return (
@@ -50,15 +45,7 @@ export const ShuttleStatusPage: React.FC = () => {
             )}
           </p>
         </div>
-        <button
-          type="button"
-          disabled={refreshing}
-          onClick={() => loadShuttle(true)}
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-          {refreshing ? 'Refreshing...' : 'Refresh'}
-        </button>
+        <RefreshButton onRefresh={loadShuttle} />
       </div>
 
       {loading ? (

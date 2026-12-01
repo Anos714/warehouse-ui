@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, RefreshCw, Search } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Gauge, Package, RefreshCw, Search } from 'lucide-react';
 import { apiFetch, ApiError } from '../api/client';
 import { EvilOccupancyChart } from '../components/EvilOccupancyChart';
 import { useAuth } from '../context/AuthContext';
@@ -100,35 +100,73 @@ export const AuditorDashboardPage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/90 border-l-4 border-l-rose-500 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:border-l-rose-500 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Occupied Storage
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Occupied Storage
+            </span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-500/15 dark:bg-rose-500/10 dark:text-rose-400 dark:ring-rose-500/20">
+              <Package className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
-          <div
-            className="mt-2 font-mono text-3xl font-bold text-rose-700 dark:text-rose-400"
-            data-testid="auditor-occupied-count"
-          >
-            {data.summary.occupied_count} / {data.summary.total_storage}
+          <div className="mt-3 flex items-baseline gap-1.5" data-testid="auditor-occupied-count">
+            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {data.summary.occupied_count}
+            </span>
+            <span className="font-mono text-sm font-medium text-slate-400 dark:text-slate-500">
+              / {data.summary.total_storage}
+            </span>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-rose-500 transition-all duration-500"
+              style={{ width: `${data.summary.occupancy_rate ?? 0}%` }}
+            />
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-200/90 border-l-4 border-l-emerald-500 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:border-l-emerald-500 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Free Capacity
+
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Free Capacity
+            </span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-inset ring-emerald-500/15 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
-          <div
-            className="mt-2 font-mono text-3xl font-bold text-emerald-700 dark:text-emerald-400"
-            data-testid="auditor-free-count"
-          >
-            {data.summary.free_count} / {data.summary.total_storage}
+          <div className="mt-3 flex items-baseline gap-1.5" data-testid="auditor-free-count">
+            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {data.summary.free_count}
+            </span>
+            <span className="font-mono text-sm font-medium text-slate-400 dark:text-slate-500">
+              / {data.summary.total_storage}
+            </span>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+              style={{ width: `${100 - (data.summary.occupancy_rate ?? 0)}%` }}
+            />
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-200/90 border-l-4 border-l-slate-900 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:border-l-sky-400 dark:bg-slate-900">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Utilization Rate
+
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Utilization Rate
+            </span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-inset ring-sky-500/15 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/20">
+              <Gauge className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
-          <div className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {data.summary.occupancy_rate ?? 0}%
+          <div className="mt-3 flex items-baseline gap-1.5">
+            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {data.summary.occupancy_rate ?? 0}%
+            </span>
           </div>
+          <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+            Active floor bay utilization
+          </p>
         </div>
       </div>
 

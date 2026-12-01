@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Navbar } from './components/Navbar';
+import { Sidebar } from './components/Sidebar';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminUsersPage } from './pages/AdminUsersPage';
@@ -33,9 +33,9 @@ const RequireAuth: React.FC<{ children: React.ReactNode; allowedRoles?: Role[] }
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 transition-colors duration-200 dark:bg-slate-950">
-      <Navbar />
-      <main>{children}</main>
+    <div className="flex min-h-screen flex-col bg-slate-50 transition-colors duration-200 dark:bg-slate-950 md:flex-row">
+      <Sidebar />
+      <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
     </div>
   );
 };

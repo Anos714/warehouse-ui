@@ -2,15 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Native modal dialog scroll containment (modern-web-guidance: dialog) */
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgb(148 163 184 / 0.22) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Compositor-only entry animation respecting reduced motion (modern-web-guidance: motion) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Native modal dialog scroll containment & top-layer entry animation (modern-web-guidance: dialog + animate-to-from-top-layer) */
 dialog:modal {
   overscroll-behavior: contain;
 }
 
+dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.96) translateY(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog[open] {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.96) translateY(6px);
+    }
+  }
+}
+
 dialog::backdrop {
-  background: rgb(15 23 42 / 0.55);
+  background-color: rgb(15 23 42 / 0);
+  backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgb(15 23 42 / 0.5);
+  backdrop-filter: blur(3px);
+
+  @starting-style {
+    background-color: rgb(15 23 42 / 0);
+    backdrop-filter: blur(0px);
+  }
 }
 
 /* Responsive accessible table (modern-web-guidance: responsive-table) */
@@ -49,8 +121,8 @@ dialog::backdrop {
   .responsive-table tbody tr {
     margin-block-end: 1rem;
     border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
-    padding: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.875rem;
     background: #ffffff;
   }
 

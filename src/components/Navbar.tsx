@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { BarChart3, Bot, Grid, LogOut, Menu, Users, X } from 'lucide-react';
+import { BarChart3, Bot, Grid, LogOut, Menu, Users, Warehouse, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import type { Role } from '../types';
+
+const ROLE_BADGE_STYLES: Record<Role, string> = {
+  ADMIN: 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-600/20',
+  AUDITOR: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/20',
+  TECHNICIAN: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
+};
 
 export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
@@ -27,24 +34,26 @@ export const Navbar: React.FC = () => {
   ].filter((item) => item.visible);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+    `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
       isActive
-        ? 'bg-slate-900 text-white'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-slate-900 text-white shadow-sm'
+        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm font-bold text-white">
-            WMS
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
+            <Warehouse className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <div className="text-sm font-semibold text-slate-900 sm:text-base">
-              Warehouse Control
+            <div className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">
+              Aegis WMS
             </div>
-            <div className="text-xs text-slate-500">5×5 Automated Grid</div>
+            <div className="font-mono text-[11px] font-medium text-slate-500">
+              5×5 GRID CONTROL
+            </div>
           </div>
         </div>
 
@@ -58,25 +67,34 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <div className="text-right">
-            <div className="text-sm font-medium text-slate-900">{user.username}</div>
-            <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-              {user.role}
-            </span>
+          <div className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-1.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold uppercase text-white">
+              {user.username.slice(0, 2)}
+            </div>
+            <div className="leading-tight">
+              <div className="text-xs font-semibold text-slate-900">{user.username}</div>
+              <span
+                className={`mt-0.5 inline-block rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                  ROLE_BADGE_STYLES[user.role]
+                }`}
+              >
+                {user.role}
+              </span>
+            </div>
           </div>
           <button
             type="button"
             onClick={logout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900"
           >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Sign out
           </button>
         </div>
 
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+          className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
@@ -102,18 +120,22 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
           <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-            <div className="text-sm">
-              <span className="font-medium text-slate-900">{user.username}</span>{' '}
-              <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="font-semibold text-slate-900">{user.username}</span>
+              <span
+                className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                  ROLE_BADGE_STYLES[user.role]
+                }`}
+              >
                 {user.role}
               </span>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign out
             </button>
           </div>

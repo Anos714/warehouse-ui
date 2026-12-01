@@ -5,8 +5,8 @@ React + TypeScript frontend for the 5×5 automated warehouse management applicat
 ## Links
 - **UI Repository:** https://github.com/Anos714/warehouse-ui
 - **API Repository:** https://github.com/Anos714/warehouse-api (see its [API README](https://github.com/Anos714/warehouse-api/blob/master/README.md) for backend setup)
-- **Hosted UI:** `<HOSTED_UI_URL>`
-- **Hosted API:** `<HOSTED_API_URL>`
+- **Hosted UI:** https://warehouse-ui-sooty.vercel.app
+- **Hosted API:** https://warehouse-api-1ifq.onrender.com
 - **Design Document:** [DESIGN.md](./DESIGN.md)
 - **AI Usage Log:** [AI_USAGE.md](./AI_USAGE.md)
 

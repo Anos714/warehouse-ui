@@ -3,8 +3,8 @@
 React + TypeScript frontend for the 5×5 automated warehouse management application.
 
 ## Links
-- **UI Repository:** `<PUBLIC_UI_REPO_URL>`
-- **API Repository:** `<PUBLIC_API_REPO_URL>` (see its [API README](../warehouse-api/README.md) for backend setup)
+- **UI Repository:** https://github.com/Anos714/warehouse-ui
+- **API Repository:** https://github.com/Anos714/warehouse-api (see its [API README](https://github.com/Anos714/warehouse-api/blob/master/README.md) for backend setup)
 - **Hosted UI:** `<HOSTED_UI_URL>`
 - **Hosted API:** `<HOSTED_API_URL>`
 - **Design Document:** [DESIGN.md](./DESIGN.md)

@@ -69,7 +69,7 @@ export const AuditorDashboardPage: React.FC = () => {
     <div className="animate-fade-up mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Auditor Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -87,7 +87,7 @@ export const AuditorDashboardPage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+        <div className="surface-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Occupied Storage
@@ -97,7 +97,7 @@ export const AuditorDashboardPage: React.FC = () => {
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-1.5" data-testid="auditor-occupied-count">
-            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="font-mono text-3xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-white">
               {data.summary.occupied_count}
             </span>
             <span className="font-mono text-sm font-medium text-slate-400 dark:text-slate-500">
@@ -112,7 +112,7 @@ export const AuditorDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+        <div className="surface-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Free Capacity
@@ -122,7 +122,7 @@ export const AuditorDashboardPage: React.FC = () => {
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-1.5" data-testid="auditor-free-count">
-            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="font-mono text-3xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-white">
               {data.summary.free_count}
             </span>
             <span className="font-mono text-sm font-medium text-slate-400 dark:text-slate-500">
@@ -137,7 +137,7 @@ export const AuditorDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors dark:border-slate-800/90 dark:bg-slate-900/90">
+        <div className="surface-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Utilization Rate
@@ -147,7 +147,7 @@ export const AuditorDashboardPage: React.FC = () => {
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-1.5">
-            <span className="font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="font-mono text-3xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-white">
               {data.summary.occupancy_rate ?? 0}%
             </span>
           </div>
@@ -162,9 +162,9 @@ export const AuditorDashboardPage: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Active Pallets Table */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 xl:col-span-2">
+        <section className="surface-card p-6 xl:col-span-2">
           <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <h2 id="active-pallets-heading" className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <h2 id="active-pallets-heading" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
               Current Pallet Inventory ({filteredPallets.length})
             </h2>
             <div className="relative w-full sm:w-72">
@@ -188,7 +188,7 @@ export const AuditorDashboardPage: React.FC = () => {
           >
             <table className="responsive-table text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
                   <th className="px-3 py-3">Location</th>
                   <th className="px-3 py-3">Pallet #</th>
                   <th className="px-3 py-3">Barcode</th>
@@ -197,7 +197,7 @@ export const AuditorDashboardPage: React.FC = () => {
                   <th className="px-3 py-3">Loaded By</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                 {filteredPallets.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="px-3 py-8 text-center text-slate-500 dark:text-slate-400">
@@ -206,9 +206,11 @@ export const AuditorDashboardPage: React.FC = () => {
                   </tr>
                 ) : (
                   filteredPallets.map((pallet) => (
-                    <tr key={pallet.id} className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
+                    <tr key={pallet.id} className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                       <th scope="row" className="px-3 py-3 font-mono font-bold text-slate-900 dark:text-slate-100">
-                        {pallet.location_code || '-'}
+                        <span className="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
+                          {pallet.location_code || '-'}
+                        </span>
                       </th>
                       <td data-label="Pallet #" className="px-3 py-3 font-mono font-medium text-slate-900 dark:text-slate-200">
                         {pallet.pallet_number}
@@ -219,7 +221,7 @@ export const AuditorDashboardPage: React.FC = () => {
                       <td data-label="Item / Product" className="px-3 py-3 font-medium text-slate-800 dark:text-slate-200">
                         {pallet.item_name}
                       </td>
-                      <td data-label="Quantity" className="px-3 py-3 font-mono font-semibold text-slate-900 dark:text-slate-100">
+                      <td data-label="Quantity" className="px-3 py-3 font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {pallet.quantity}
                       </td>
                       <td data-label="Loaded By" className="px-3 py-3 text-slate-600 dark:text-slate-400">
@@ -233,9 +235,9 @@ export const AuditorDashboardPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Recent Floor Movements */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="mb-4 text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {/* Recent Floor Movements Timeline */}
+        <section className="surface-card p-6">
+          <h2 className="mb-4 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
             Recent Movements
           </h2>
           {data.recent_movements.length === 0 ? (
@@ -243,28 +245,25 @@ export const AuditorDashboardPage: React.FC = () => {
               No movements recorded yet.
             </p>
           ) : (
-            <ul className="space-y-3">
+            <ol className="relative space-y-4 border-l border-slate-200 pl-4 dark:border-slate-800">
               {data.recent_movements.slice(0, 8).map((m) => {
                 const isLoad = m.action === 'LOAD';
                 return (
-                  <li
-                    key={m.id}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <span
-                        className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
-                          isLoad
-                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                            : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
-                        }`}
-                      >
-                        {isLoad ? (
-                          <ArrowDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                      </span>
+                  <li key={m.id} className="relative">
+                    <span
+                      className={`absolute -left-[25px] top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white dark:ring-[#0f1623] ${
+                        isLoad
+                          ? 'bg-emerald-500 text-white'
+                          : 'bg-rose-500 text-white'
+                      }`}
+                    >
+                      {isLoad ? (
+                        <ArrowDownLeft className="h-2.5 w-2.5" aria-hidden="true" />
+                      ) : (
+                        <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                      )}
+                    </span>
+                    <div className="flex items-start justify-between gap-2 text-xs">
                       <div>
                         <div className="font-semibold text-slate-900 dark:text-slate-100">
                           {isLoad ? 'Loaded' : 'Unloaded'}{' '}
@@ -277,14 +276,14 @@ export const AuditorDashboardPage: React.FC = () => {
                           </span>
                         </div>
                       </div>
+                      <span className="shrink-0 font-mono text-[10px] text-slate-400">
+                        {m.performed_by_username || 'sys'}
+                      </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] text-slate-400">
-                      {m.performed_by_username || 'sys'}
-                    </span>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
           )}
         </section>
       </div>

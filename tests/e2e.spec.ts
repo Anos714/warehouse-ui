@@ -11,7 +11,7 @@ async function loginAs(page: Page, username: string, password: string) {
   expect(password, `Missing password env var for ${username}`).toBeTruthy();
   await page.goto('/login');
   await page.getByLabel('Username').fill(username);
-  await page.getByLabel('Password').fill(password);
+  await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: 'Warehouse Floor Map' })).toBeVisible();
 }
